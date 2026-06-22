@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Diário Secreto de Maria Helena 🎀</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- TELA 1: CAPA TRANCADA (ESTILO ALBUM COURO/TECIDO) -->
+    <div id="tela-trancada" class="container-tela">
+        <div class="capa-diario">
+            <div class="fita-decorativa decor-1">✨</div>
+            <div class="fita-decorativa decor-2">🌸</div>
+            <div class="fita-decorativa decor-3">🧸</div>
+            <div class="cadeado" id="cadeado-icone">🔒</div>
+            <h2>O Diário Secreto</h2>
+            <p class="subtitulo-capa">de Maria Helena 🌟</p>
+            
+            <p class="dica-senha">🧁 <strong>Dica:</strong> Qual é o primeiro nome da dona deste diário?</p>
+            
+            <div class="input-container">
+                <input type="text" id="campo-senha" placeholder="Digite aqui..." autocomplete="off">
+                <button onclick="verificarSenha()" class="btn-caderno">Abrir ✨</button>
+            </div>
+            <p id="erro-mensagem" class="erro-texto hidden">Poxa, senha errada! Tente de novo 🍓</p>
+        </div>
+    </div>
+
+    <!-- TELA 2: SCRAPBOOK PREMIUM 3D -->
+    <div id="tela-aberta" class="container-tela hidden">
+        <div class="livro-scrapbook">
+            
+            <!-- ESPIRAL/ARGOLAS DO CADERNO (Efeito realista no centro) -->
+            <div class="espiral-caderno">
+                <div class="anel"></div><div class="anel"></div><div class="anel"></div>
+                <div class="anel"></div><div class="anel"></div><div class="anel"></div>
+                <div class="anel"></div><div class="anel"></div><div class="anel"></div>
+            </div>
+            
+            <!-- CONTROLES -->
+            <button class="btn-navegacao btn-prev" onclick="voltarPagina()">◀</button>
+            <button class="btn-navegacao btn-next" onclick="avancarPagina()">▶</button>
+
+            <!-- FOLHA FIXA DA ESQUERDA (PÁGINA 1) -->
+            <div class="pagina pagina-base-esquerda">
+                <div class="fita-adesiva"></div>
+                <div class="clipe-decorativo">📌</div>
+                <h3>Olá, eu sou Maria Helena! ✨</h3>
+                
+                <div class="polaroid">
+                    <div class="polaroid-shadow"></div>
+                    <img src="./img/eu.jpeg" alt="Maria Helena">
+                    <p>Me, 2026 📸</p>
+                </div>
+
+                <p class="texto-manuscrito" style="font-size: 23px; margin-bottom: 12px; color: #b7092b;">Estudante & Desenvolvedora em Formação</p>
+                <p class="texto-comum">Sou a Maria Helena, atualmente cursando o 2º ano do Ensino Médio no <strong>Colégio Raphael Di Santo</strong>, onde também desenvolvo minhas competências no Curso Técnico em Informática (Iniciado em 2025).</p>
+                <p class="texto-comum" style="margin-top: 8px;">Minha paixão é transformar linhas de código em experiências digitais fofas, úteis e interativas!</p>
+                <div class="paginacao-numero">Pág. 1</div>
+            </div>
+
+            <!-- FOLHA CENTRAL MÓVEL (ANIMAÇÃO 3D) -->
+            <div class="folha-movel" id="folha-voadora">
+                
+                <!-- FRENTE DA FOLHA MÓVEL (PÁGINA 2) -->
+                <div class="face-pagina face-frente">
+                    <div class="cantoneira-foto"></div>
+                    <h3>Interesses e Hobbies 🎨</h3>
+                    <p class="texto-comum" style="margin-bottom: 20px; font-style: italic;">Clique nas figurinhas para descolar e descobrir o que eu amo:</p>
+                    
+                    <div class="area-stickers">
+                        <!-- Bloco Natação -->
+                        <div class="wrapper-sticker">
+                            <div class="sticker stick-natacao" onclick="removerSticker(this)">
+                                <span>🏊‍♀️ NATAÇÃO</span>
+                            </div>
+                            <div class="revelado hidden">
+                                <p class="texto-manuscrito"><strong>Natação:</strong> Amo praticar e adoro a sensação de disciplina, foco e superação que a água traz.</p>
+                            </div>
+                        </div>
+
+                        <!-- Bloco Ballet -->
+                        <div class="wrapper-sticker">
+                            <div class="sticker stick-ballet" onclick="removerSticker(this)">
+                                <span>🩰 BALLET</span>
+                            </div>
+                            <div class="revelado hidden">
+                                <p class="texto-manuscrito"><strong>Ballet:</strong> Danço desde pequena, o que me ensinou dedicação, postura, ritmo e expressão corporal.</p>
+                            </div>
+                        </div>
+
+                        <!-- Bloco Filmes -->
+                        <div class="wrapper-sticker">
+                            <div class="sticker stick-pop" onclick="removerSticker(this)">
+                                <span>🎬 FILMES & SÉRIES</span>
+                            </div>
+                            <div class="revelado hidden">
+                                <p class="texto-manuscrito"><strong>Cultura Pop:</strong> Apaixonada por maratonar! Minha série favorita é <em>Alice in Borderland</em> e meu filme é <em>Avatar</em>.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="paginacao-numero">Pág. 2</div>
+                </div>
+
+                <!-- VERSO DA FOLHA MÓVEL (PÁGINA 3) -->
+                <div class="face-pagina face-verso">
+                    <div class="fita-adesiva-washi"></div>
+                    <h3>Visão & Competências 🤝</h3>
+                    <p class="texto-comum">No futuro, pretendo cursar <strong>Jornalismo</strong>. Minha base em TI será o meu grande superpoder para:</p>
+                    
+                    <div class="bloco-anotacao azul">
+                        <ul class="lista-cute">
+                            <li>Design moderno de portais de notícias estruturados.</li>
+                            <li>Automações inteligentes e bots contra Fake News.</li>
+                            <li>Uso de Data Science e Web Scraping para investigações.</li>
+                        </ul>
+                    </div>
+
+                    <p class="texto-comum" style="margin-top: 20px; font-weight: bold; color: #5c4433;">Clique para "limpar" e ver minhas Tech Skills:</p>
+                    <div class="grid-tags-stickers">
+                        <div class="sticker-tag tag-html" onclick="removerStickerTag(this)">HTML5 🌐</div>
+                        <div class="sticker-tag tag-css" onclick="removerStickerTag(this)">CSS3 🎨</div>
+                        <div class="sticker-tag tag-python" onclick="removerStickerTag(this)">Python 🐍</div>
+                        <div class="sticker-tag tag-logic" onclick="removerStickerTag(this)">Lógica 🧠</div>
+                        <div class="sticker-tag tag-scrap" onclick="removerStickerTag(this)">Scraping 🕷️</div>
+                    </div>
+                    <div class="paginacao-numero">Pág. 3</div>
+                </div>
+
+            </div>
+
+            <!-- FOLHA FIXA DA DIREITA (PÁGINA 4) -->
+            <div class="pagina pagina-base-direita">
+                <div class="fita-adesiva"></div>
+                <div class="tag-marca-pagina">Contact Me 💕</div>
+                <h3>Meus Projetos & Contato 📁</h3>
+                <p class="texto-comum" style="margin-bottom: 12px;">Projetos fofos feitos com muito carinho:</p>
+
+                <div class="card-projeto">
+                    <div class="badge-tech">AI / LLM</div>
+                    <h4>🤖 The Sims Chatbot</h4>
+                    <p>Um assistente virtual inteligente criado em dupla sobre o universo expandido de The Sims.</p>
+                    <div class="links-projeto">
+                        <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Preview</a>
+                        <a href="#" target="_blank"><i class="fab fa-github"></i> Source</a>
+                    </div>
+                </div>
+
+                <div class="card-projeto">
+                    <div class="badge-tech">HTML & CSS</div>
+                    <h4>🏋️ Academia GOTY</h4>
+                    <p>Web design institucional completo focado em estruturação semântica e responsiva.</p>
+                    <div class="links-projeto">
+                        <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Preview</a>
+                        <a href="#" target="_blank"><i class="fab fa-github"></i> Source</a>
+                    </div>
+                </div>
+
+                <div class="card-projeto">
+                    <div class="badge-tech">UI / K-Pop</div>
+                    <h4>🎵 Card Aespa Members</h4>
+                    <p>Componente interativo estilizado focado na estética visual e cores do grupo Aespa.</p>
+                    <div class="links-projeto">
+                        <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Preview</a>
+                        <a href="#" target="_blank"><i class="fab fa-github"></i> Source</a>
+                    </div>
+                </div>
+
+                <div class="bloco-anotacao roxo" style="text-align: center; margin-top: 10px; position: relative;">
+                    <h5 style="margin-bottom: 8px; font-size: 13px;">Vamos conversar ou criar algo juntos? 💞</h5>
+                    <div class="botoes-contato-grid">
+                        <a href="mailto:tecmariahelenasilva@gmail.com" class="btn-fofo-link"><i class="fas fa-envelope"></i> E-mail</a>
+                        <a href="https://github.com/helenamaria09" target="_blank" class="btn-fofo-link"><i class="fab fa-github"></i> GitHub</a>
+                    </div>
+                </div>
+                <div class="paginacao-numero">Pág. 4</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
